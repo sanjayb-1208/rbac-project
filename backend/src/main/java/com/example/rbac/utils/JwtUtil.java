@@ -11,19 +11,19 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
-@Component // Tells Spring Boot to manage this helper class for us
+@Component
 public class JwtUtil {
 
-    // 1. Generate a secure cryptographic signing key automatically
+
     private final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256);
 
-    // 2. Set token expiration time to 24 hours (in milliseconds)
+
     private final long expirationTime = 86400000;
 
-    // 3. Generate a token when a user logs in successfully
+
     public String generateToken(String username, String role) {
         Map<String, Object> claims = new HashMap<>();
-        claims.put("role", role); // Embed the user's role straight into the token payload
+        claims.put("role", role);
 
         return Jwts.builder()
                 .setClaims(claims)

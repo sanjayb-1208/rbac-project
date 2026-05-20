@@ -195,7 +195,9 @@ function AdminHome() {
                   {editingUserId === u.id ? (
                     <>
                       <button onClick={() => handleUpdateUsername(u.id)} className="text-white bg-green-500 hover:bg-green-600 px-3 py-1 rounded text-sm font-semibold transition">Save</button>
-                      <button onClick={() => setEditingUserId(null)} className="text-gray-600 bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded text-sm font-semibold transition">Cancel</button>
+                      <button onClick={() => {
+                        setEditingUserId(null);
+                        setActionError('');}} className="text-gray-600 bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded text-sm font-semibold transition">Cancel</button>
                     </>
                   ) : (
                     <>
