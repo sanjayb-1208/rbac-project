@@ -7,9 +7,11 @@ function ManagerHome() {
 
   const [transactions, setTransactions] = useState([]);
   const [actionError, setActionError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   // --- 1. READ: Fetch ALL transactions in the system ---
   const fetchTransactions = async () => {
+    setLoading(true);
     try {
       const token = localStorage.getItem('token');
       const response = await axios.get('http://localhost:8080/api/transactions/all', {
@@ -21,7 +23,7 @@ function ManagerHome() {
         // We use new Date() to ensure strings are converted to math-friendly timestamps
         return new Date(b.createdAt) - new Date(a.createdAt); 
       });
-      
+      setLoading(false);
       setTransactions(sortedData);
     } catch (err) {
       console.error("Error fetching transactions:", err);
@@ -90,7 +92,7 @@ function ManagerHome() {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200">
-            {transactions.map((tx) => (
+            {(loading === false) ? transactions.map((tx) => (
               <tr key={tx.id} className="hover:bg-gray-50 transition-colors">
                 
                 {/* NEW DATE COLUMN */}
@@ -149,12 +151,16 @@ function ManagerHome() {
                   )}
                 </td>
               </tr>
-            ))}
+            )) : <tr>
+                <td colSpan="8" className="px-4 py-8 text-center text-gray-500 font-semibold text-lg">
+                  Loading...
+                </td>
+              </tr>}
             
-            {transactions.length === 0 && (
+            {loading === false && transactions.length === 0 && (
               <tr>
                 <td colSpan="8" className="px-4 py-8 text-center text-gray-500 font-semibold text-lg">
-                  There are no transactions in the system.
+                  No transactions are there...
                 </td>
               </tr>
             )}

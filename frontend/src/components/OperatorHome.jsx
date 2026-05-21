@@ -7,6 +7,7 @@ function OperatorHome() {
 
   // Main state
   const [transactions, setTransactions] = useState([]);
+  const [loading, setLoading] = useState(false);
   
   // Create Transaction State
   const [isPanelOpen, setIsPanelOpen] = useState(false);
@@ -20,11 +21,13 @@ function OperatorHome() {
 
   // --- 1. READ: Fetch ONLY this operator's transactions ---
   const fetchTransactions = async () => {
+    setLoading(true);
     try {
       const token = localStorage.getItem('token');
       const response = await axios.get('http://localhost:8080/api/transactions/my-transactions', {
         headers: { Authorization: `Bearer ${token}` }
       });
+      setLoading(false);
       setTransactions(response.data);
     } catch (err) {
       console.error("Error fetching transactions:", err);
@@ -181,13 +184,17 @@ function OperatorHome() {
               </tr>
             ))}
             
-            {transactions.length === 0 && (
+            {loading === false ?transactions.length === 0 && (
               <tr>
                 <td colSpan="6" className="px-4 py-8 text-center text-gray-500 font-semibold text-lg">
-                  You have not created any transactions yet.
+                    No Transaction are there...
                 </td>
               </tr>
-            )}
+            ) : <tr>
+                <td colSpan="6" className="px-4 py-8 text-center text-gray-500 font-semibold text-lg">
+                    Loading...
+                </td>
+              </tr>}
           </tbody>
         </table>
       </div>

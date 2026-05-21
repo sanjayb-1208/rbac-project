@@ -8,6 +8,7 @@ function AdminHome() {
 
   // Main state
   const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(false);
   
   // Create User State
   const [isPanelOpen, setIsPanelOpen] = useState(false);
@@ -21,11 +22,13 @@ function AdminHome() {
 
   // --- 1. READ: Fetch all users ---
   const fetchUsers = async () => {
+    setLoading(true);
     try {
       const token = localStorage.getItem('token');
       const response = await axios.get('http://localhost:8080/api/admin/users', {
         headers: { Authorization: `Bearer ${token}` }
       });
+      setLoading(false);
       setUsers(response.data);
     } catch (err) {
       console.error("Error fetching users:", err);
@@ -209,13 +212,15 @@ function AdminHome() {
               </tr>
             ))}
             
-            {users.length === 0 && (
+            {loading === false ? users.length === 0 && (
               <tr>
                 <td colSpan="4" className="px-6 py-8 text-center text-gray-500 font-semibold text-lg">
-                  Loading users or no users found...
+                  No users are there...
                 </td>
               </tr>
-            )}
+            ) : <td colSpan="4" className="px-6 py-8 text-center text-gray-500 font-semibold text-lg">
+                  Loading...
+                </td>}
           </tbody>
         </table>
       </div>
