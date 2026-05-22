@@ -57,7 +57,7 @@ function OperatorHome() {
     }
   };
 
-  // --- 3. UPDATE: Save edits to a PENDING transaction ---
+  // --- 3. UPDATE: Save edits to a REJECTED transaction ---
   const handleUpdateTransaction = async (id) => {
     if (!editTx.amount || !editTx.receiver.trim() || !editTx.description.trim()) {
       setActionError("All fields are required.");
@@ -173,8 +173,8 @@ function OperatorHome() {
                       <button onClick={() => setEditingTxId(null)} className="text-gray-600 bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded text-sm font-semibold transition">Cancel</button>
                     </>
                   ) : (
-                    // SECURITY CHECK: Only render the "Edit" button if status is PENDING!
-                    tx.status === 'PENDING' ? (
+                    // SECURITY CHECK: Only render the "Edit" button if status is REJECTED!
+                    tx.status === 'REJECTED' ? (
                       <button onClick={() => startEditing(tx)} className="text-white bg-yellow-500 hover:bg-yellow-600 px-3 py-1 rounded text-sm font-semibold transition shadow-sm">Edit</button>
                     ) : (
                       <span className="text-gray-400 text-xs italic">Locked</span>

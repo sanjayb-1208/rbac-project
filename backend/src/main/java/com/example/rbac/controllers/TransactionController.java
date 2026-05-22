@@ -60,9 +60,9 @@ public class TransactionController {
             return ResponseEntity.status(403).body("Error: You can only update your own transactions!");
         }
 
-        // Security Check 2: Prevent updates if the manager already reviewed it
-        if (!transaction.getStatus().equals("PENDING")) {
-            return ResponseEntity.badRequest().body("Error: Cannot update a transaction that has already been reviewed.");
+        // Security Check 2: ONLY allow updates if the transaction is REJECTED
+        if (!transaction.getStatus().equals("REJECTED")) {
+            return ResponseEntity.badRequest().body("Error: You can only update a transaction if it has been REJECTED by a manager.");
         }
 
         // Apply updates if they exist in the request
@@ -76,8 +76,11 @@ public class TransactionController {
             transaction.setDescription(requestData.get("description").toString());
         }
 
+        // State Machine Rule: Forcibly reset the status back to PENDING for re-review
+        transaction.setStatus("PENDING");
+
         transactionRepository.save(transaction);
-        return ResponseEntity.ok("Transaction updated successfully!");
+        return ResponseEntity.ok("Transaction updated successfully and moved back to PENDING state!");
     }
 
 
